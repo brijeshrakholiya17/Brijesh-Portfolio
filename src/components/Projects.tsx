@@ -8,9 +8,9 @@ import wanderlust2 from '../assets/wanderlust2.png';
 import wanderlust3 from '../assets/wanderlust3.png';
 import wanderlust4 from '../assets/wanderlust4.png';
 
-import omnimeet1 from '../assets/omnimeet1.png';
-import omnimeet2 from '../assets/omnimeet2.png';
-import omnimeet3 from '../assets/omnimeet3.png';
+import omnimeet1 from '../assets/OmniMeet1.png';
+import omnimeet2 from '../assets/OmniMeet2.png';
+import omnimeet3 from '../assets/OmniMeet3.png';
 import omnimeet5 from '../assets/omnimeet5.jpeg';
 
 const projects = [
