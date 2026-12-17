@@ -70,26 +70,26 @@ function CountUp({ value }: { value: string }) {
 
 export default function About() {
   const stats: StatItem[] = [
-    { label: 'Years Experience', value: '02+' },
-    { label: 'Hours Spent Building & Learning', value: '300+' },
-    { label: 'Full-Stack Projects Built', value: '2+' },
-    { label: 'DSA problems solved', value: '75+' },
+    { label: 'Full-Stack Projects Built', value: '3+' },
+    { label: 'REST Endpoints in ResumeIQ', value: '34' },
+    { label: 'DSA Problems Solved', value: '80+' },
+    { label: 'Freelance Client Delivered', value: '1' },
   ];
 
   return (
     <section id="about" className="py-16 md:py-24 relative overflow-hidden bg-white text-black">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <motion.h3 
+        <motion.h3
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
           className="text-2xl md:text-3xl lg:text-4xl font-heading font-medium leading-normal md:leading-[1.6] text-center max-w-5xl mx-auto"
         >
-          👋 Hello! I'm an ambitious web developer with <span className="text-accent uppercase font-bold border-b-[3px] border-accent pb-1">2+ years of experience</span> in the field. I thrive on turning imaginative ideas into digital realities, constantly seeking innovative ways to blend design and technology. I possess a strong foundation in <span className="text-accent uppercase font-bold border-b-[3px] border-accent pb-1">Front-End</span> and <span className="text-accent uppercase font-bold border-b-[3px] border-accent pb-1">Back-End</span> development, as well as a keen eye for responsive interfaces.
+          👋 Hello! I'm a final-year Computer Engineering undergraduate at LDRP-ITR building <span className="text-accent uppercase font-bold border-b-[3px] border-accent pb-1">Full-Stack Web Apps</span>, resilient REST APIs, and <span className="text-accent uppercase font-bold border-b-[3px] border-accent pb-1">AI Workflows</span> with JavaScript, Python, React.js, Node.js, Express, and MongoDB. I focus on turning real-world requirements into clean, responsive interfaces and <span className="text-accent uppercase font-bold border-b-[3px] border-accent pb-1">Dockerized Builds</span>.
         </motion.h3>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

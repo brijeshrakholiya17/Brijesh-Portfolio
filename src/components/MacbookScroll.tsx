@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import Wanderlust from '../assets/Wanderlust.jpg';
+import Wanderlust from '../assets/wanderlust1.png';
 
 export default function MacbookScroll() {
   const containerRef = useRef<HTMLDivElement>(null);

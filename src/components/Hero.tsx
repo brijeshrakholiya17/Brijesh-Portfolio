@@ -7,7 +7,7 @@ export default function Hero() {
       {/* Background effects */}
       <div className="absolute top-1/4 left-1/4 w-125 h-125 bg-accent/20 rounded-full blur-[120px] mix-blend-screen opacity-50 block"></div>
       <div className="absolute bottom-1/4 right-1/4 w-100 h-100 bg-primary/10 rounded-full blur-[100px] mix-blend-screen opacity-50 block"></div>
-      
+
       <div className="max-w-7xl mx-auto px-6 md:px-12 w-full grid lg:grid-cols-2 gap-12 lg:gap-8 items-center relative z-10">
         <div className="flex flex-col items-start pt-12 lg:pt-0">
           <motion.div
@@ -19,7 +19,7 @@ export default function Hero() {
             <span className="w-2 h-2 rounded-full bg-primary relative">
               <span className="absolute inset-0 bg-primary rounded-full animate-ping opacity-75"></span>
             </span>
-            <span className="text-sm font-medium text-muted">Available for new opportunities</span>
+            <span className="text-sm font-medium text-muted">Available for software engineering roles & freelance</span>
           </motion.div>
 
           <motion.h1
@@ -38,7 +38,7 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-xl text-muted max-w-lg mb-10 leading-relaxed"
           >
-            I'm a full-stack engineer blending Apple-level minimalism with scalable architecture to build world-class SaaS products.
+            Full-Stack & AI Software Developer building scalable MERN applications, resilient REST APIs, and schema-validated LLM workflows with strong DSA fundamentals.
           </motion.p>
 
           <motion.div
@@ -55,11 +55,40 @@ export default function Hero() {
               <span className="text-xl rotate-15 block relative z-10">👋</span>
               <span className="relative z-10 uppercase tracking-wide text-sm">Let's Talk</span>
             </a>
-            
+
             <a
-              href={`${import.meta.env.BASE_URL}Brijesh_Rakholiya_Web_Dev_Resume.pdf`}
+              href={`${import.meta.env.BASE_URL}Brijesh_Rakholiya_AI_Engineer.pdf`.replace(/\/+/g, '/')}
+              download="Brijesh_Rakholiya_AI_Engineer.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => {
+                e.preventDefault();
+                const fileName = 'Brijesh_Rakholiya_AI_Engineer.pdf';
+                const baseUrl = import.meta.env.BASE_URL || '/';
+                const primaryUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}${fileName}`;
+                const fallbackUrl = `/${fileName}`;
+
+                fetch(primaryUrl)
+                  .then((res) => {
+                    if (!res.ok) return fetch(fallbackUrl);
+                    return res;
+                  })
+                  .then((res) => res.blob())
+                  .then((blob) => {
+                    const blobUrl = window.URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = blobUrl;
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    window.URL.revokeObjectURL(blobUrl);
+                  })
+                  .catch(() => {
+                    // Fallback to direct navigation if blob fails
+                    window.open(primaryUrl, '_blank');
+                  });
+              }}
               className="group flex items-center gap-4 text-white hover:text-primary transition-all duration-300 font-medium hover:scale-105"
             >
               <div className="w-12.5 h-12.5 rounded-full border border-white/20 flex items-center justify-center group-hover:border-primary transition-colors text-primary bg-primary/10">
@@ -77,13 +106,13 @@ export default function Hero() {
           >
             <span className="text-sm text-white font-bold uppercase tracking-wide">Follow Me:</span>
             <div className="flex items-center gap-4">
-              <a href="https://github.com/Brijeshrakholiya17" className="w-12 h-12 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm flex items-center justify-center text-white hover:bg-primary hover:text-black hover:scale-110 transition-all duration-300">
+              <a href="https://github.com/brijeshrakholiya17" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm flex items-center justify-center text-white hover:bg-primary hover:text-black hover:scale-110 transition-all duration-300">
                 <Github className="w-5 h-5" />
               </a>
-              <a href="https://linkedin.com/in/brijeshrakholiya17" className="w-12 h-12 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm flex items-center justify-center text-white hover:bg-primary hover:text-black hover:scale-110 transition-all duration-300">
+              <a href="https://linkedin.com/in/brijeshrakholiya17" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm flex items-center justify-center text-white hover:bg-primary hover:text-black hover:scale-110 transition-all duration-300">
                 <Linkedin className="w-5 h-5" />
               </a>
-              <a href="https://wa.me/9773069019" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm flex items-center justify-center text-white hover:bg-primary hover:text-black hover:scale-110 transition-all duration-300">
+              <a href="https://wa.me/919773069019" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm flex items-center justify-center text-white hover:bg-primary hover:text-black hover:scale-110 transition-all duration-300">
                 <Phone className="w-5 h-5" />
               </a>
             </div>
@@ -101,25 +130,21 @@ export default function Hero() {
           <div className="relative w-full max-w-105 aspect-4/5 mx-auto">
             {/* Background glowing effects */}
             <div className="absolute inset-0 bg-linear-to-tr from-accent to-primary/20 rounded-4xl rotate-3 opacity-40 blur-2xl animate-pulse-slow"></div>
-            
+
             {/* The Image Container */}
             <div className="absolute inset-0 rounded-4xl glass p-2 border border-white/10 shadow-2xl hover:-translate-y-2 transition-transform duration-500 z-10 group overflow-hidden">
               <div className="relative w-full h-full rounded-3xl overflow-hidden bg-surface flex items-center justify-center">
-                {/* 
-                  NOTE: Replace the src below with your uploaded profile picture path 
-                  (e.g., "/profile.jpg" if you drop it into the public folder) 
-                */}
-                <img 
-                  src="https://i.ibb.co/PGmJpDRQ/my-PIC.jpg" 
-                  alt="Developer Profile"
+                <img
+                  src="https://i.ibb.co/PGmJpDRQ/my-PIC.jpg"
+                  alt="Brijesh Rakholiya - Full-Stack & AI Software Developer"
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                
+
                 {/* Subtle gradient overlay at the bottom for premium feel */}
                 <div className="absolute inset-0 bg-linear-to-t from-background/80 via-transparent to-transparent opacity-80"></div>
               </div>
             </div>
-            
+
             {/* Floating Badges */}
             <motion.div
               animate={{ y: [0, -15, 0] }}
@@ -127,14 +152,14 @@ export default function Hero() {
               className="absolute -right-2 sm:-right-6 lg:-right-8 top-12 sm:top-16 lg:top-24 p-2 sm:p-3 lg:p-4 glass rounded-xl lg:rounded-2xl border border-white/10 z-20 shadow-xl flex items-center gap-2 sm:gap-3 backdrop-blur-2xl"
             >
               <div className="w-7 h-7 sm:w-8 sm:h-8 lg:w-10 lg:h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold font-heading text-xs lg:text-base">
-                2+
+                80+
               </div>
               <div>
-                <div className="text-[10px] sm:text-xs font-bold text-white mb-0.5">Years</div>
-                <div className="text-[10px] sm:text-xs text-muted">Experience</div>
+                <div className="text-[10px] sm:text-xs font-bold text-white mb-0.5">LeetCode</div>
+                <div className="text-[10px] sm:text-xs text-muted">DSA Solved</div>
               </div>
             </motion.div>
-            
+
             <motion.div
               animate={{ y: [0, 15, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
@@ -146,7 +171,7 @@ export default function Hero() {
                 </svg>
               </div>
               <div>
-                <div className="text-[10px] sm:text-xs font-bold text-white mb-0.5">Full Stack</div>
+                <div className="text-[10px] sm:text-xs font-bold text-white mb-0.5">Full-Stack & AI</div>
                 <div className="text-[10px] sm:text-xs text-muted">Developer</div>
               </div>
             </motion.div>
