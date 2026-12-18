@@ -163,11 +163,7 @@ export default function Projects() {
               {/* Carousel Container */}
               <div className="w-full lg:w-1/2 relative">
                 <div
-                  style={{
-                    aspectRatio:
-                      aspectRatios[`${project.id}-${carouselState[i].index}`] || '16 / 9',
-                  }}
-                  className="relative w-full overflow-hidden border-b lg:border border-black/10 shadow-lg md:shadow-2xl bg-[#0f172a] touch-pan-y transition-[aspect-ratio] duration-300 ease-out"
+                  className="relative w-full aspect-video overflow-hidden border-b lg:border border-black/10 shadow-lg md:shadow-2xl bg-[#0f172a] touch-pan-y"
                 >
                   <AnimatePresence initial={false} custom={carouselState[i].direction}>
                     <motion.div
@@ -188,7 +184,7 @@ export default function Projects() {
                           switchImage(i, 'prev');
                         }
                       }}
-                      className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing z-0 flex items-center justify-center"
+                      className="absolute inset-0 w-full h-full overflow-y-auto overflow-x-hidden overscroll-contain cursor-grab active:cursor-grabbing z-0"
                     >
                       <img
                         src={project.images[carouselState[i].index]}
@@ -196,7 +192,7 @@ export default function Projects() {
                         loading="lazy"
                         decoding="async"
                         onLoad={(e) => handleImageLoad(project.id, carouselState[i].index, e)}
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out md:hover:scale-105 pointer-events-none"
+                        className="w-full h-auto block pointer-events-none"
                       />
                     </motion.div>
                   </AnimatePresence>

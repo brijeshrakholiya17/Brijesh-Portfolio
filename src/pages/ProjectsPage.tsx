@@ -535,8 +535,7 @@ export default function ProjectsPage() {
                       className="absolute inset-0 flex items-center justify-center p-2 sm:p-4"
                     >
                       <div
-                        style={{ aspectRatio: currentAspect }}
-                        className="max-w-full max-h-full w-auto h-auto relative flex items-center justify-center rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl"
+                        className="w-full aspect-video relative overflow-y-auto overflow-x-hidden overscroll-contain rounded-xl sm:rounded-2xl shadow-2xl bg-[#0f172a]"
                       >
                         <img
                           src={currentImg}
@@ -544,7 +543,7 @@ export default function ProjectsPage() {
                           loading="lazy"
                           decoding="async"
                           onLoad={(e) => handleImageLoad(project.id, carouselState[i].index, e)}
-                          className="w-full h-full object-contain"
+                          className="w-full h-auto block"
                           draggable={false}
                         />
                       </div>
