@@ -1,7 +1,6 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Send, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
-import emailjs from '@emailjs/browser';
 
 interface FormData {
   name: string;
@@ -18,15 +17,7 @@ export default function Contact() {
 
   const services = ['Full-Stack Web App', 'AI / LLM Integration', 'Freelance Website', 'Internship / Role', 'Other'];
 
-  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID ?? '';
-  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID ?? '';
-  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY ?? '';
-
-  useEffect(() => {
-    if (publicKey) {
-      emailjs.init(publicKey);
-    }
-  }, [publicKey]);
+  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? '';
 
   const validate = () => {
     const newErrors: Partial<FormData> = {};
@@ -46,27 +37,37 @@ export default function Contact() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validate()) return;
-    if (!serviceId || !templateId || !publicKey) {
-      setErrors(prev => ({ ...prev, service: 'EmailJS is not configured.' }));
+    if (!accessKey) {
+      setErrors(prev => ({ ...prev, service: 'Contact form is not configured.' }));
       setIsSubmitting(false);
-      alert('Email service is not configured properly.');
+      alert('Contact form is not configured properly.');
       return;
     }
 
     setIsSubmitting(true);
 
     try {
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Portfolio Inquiry: ${formData.service} from ${formData.name}`,
+          from_name: formData.name,
           name: formData.name,
           email: formData.email,
           service: formData.service,
           message: formData.message,
-        },
-        publicKey
-      );
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Failed to send message');
+      }
 
       setIsSubmitted(true);
       setFormData({ name: '', email: '', message: '', service: '' });

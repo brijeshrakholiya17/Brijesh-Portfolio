@@ -30,27 +30,27 @@ import {
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
-import AiResumeBuilder1 from '../assets/AiResumeBuilder1.png';
-import AiResumeBuilder3 from '../assets/AiResumeBuilder3.png';
-import quiz1 from '../assets/quiz1.jpg';
-import quiz2 from '../assets/quiz2.jpg';
+import wanderstay1 from '../assets/wanderstay1.webp';
+import wanderstay2 from '../assets/wanderstay2.webp';
+import wanderstay3 from '../assets/wanderstay3.webp';
+import wanderstay4 from '../assets/wanderstay4.webp';
 
-import wanderlust1 from '../assets/wanderlust1.png';
-import wanderlust2 from '../assets/wanderlust2.png';
-import wanderlust3 from '../assets/wanderlust3.png';
-import wanderlust4 from '../assets/wanderlust4.png';
+import omnimeet1 from '../assets/omnimeet1.webp';
+import omnimeet2 from '../assets/omnimeet2.webp';
+import omnimeet3 from '../assets/omnimeet3.webp';
+import omnimeet4 from '../assets/omnimeet4.webp';
+import omnimeet5 from '../assets/omnimeet5.webp';
+import omnimeet6 from '../assets/omnimeet6.webp';
+import omnimeet7 from '../assets/omnimeet7.webp';
 
-import omnimeet1 from '../assets/OmniMeet1.png';
-import omnimeet2 from '../assets/OmniMeet2.png';
-import omnimeet3 from '../assets/OmniMeet3.png';
-import omnimeet5 from '../assets/omnimeet5.jpeg';
+import neobank1 from '../assets/neobank1.webp';
+import neobank2 from '../assets/neobank2.webp';
 
-import neobank1 from '../assets/neobank1.png';
-import neobank2 from '../assets/neobank2.png';
-
-// Add your ResumeIQ screenshots in src/assets/ and uncomment below when ready:
-// import resumeiq1 from '../assets/resumeiq1.png';
-// import resumeiq2 from '../assets/resumeiq2.png';
+import resumeiq1 from '../assets/resumeiq1.webp';
+import resumeiq2 from '../assets/resumeiq2.webp';
+import resumeiq3 from '../assets/resumeiq3.webp';
+import resumeiq4 from '../assets/resumeiq4.webp';
+import resumeiq5 from '../assets/resumeiq5.webp';
 
 const allProjects = [
   {
@@ -59,7 +59,7 @@ const allProjects = [
     fullTitle: "ResumeIQ — AI Powered Placement Preparation Platform",
     subtitle: "Full-stack AI resume analysis, ATS scoring, job tailoring, and multi-API job aggregation platform.",
     quote: "Built with 34 REST endpoints, 6 Mongoose models, and 14 React routes—enforcing Zod-validated structured LLM outputs, retry/backoff resilience, and immutable version history with word-level diffs.",
-    images: [AiResumeBuilder1, AiResumeBuilder3],
+    images: [resumeiq1, resumeiq2, resumeiq3, resumeiq4, resumeiq5],
     tags: ["React 19", "Vite 8", "Tailwind CSS 4", "TanStack Query", "Node.js", "Express 5", "MongoDB", "Mongoose 9", "Zod", "JWT", "Bcrypt", "OpenAI SDK (NVIDIA NIM)"],
     liveUrl: "https://github.com/brijeshrakholiya17",
     githubUrl: "https://github.com/brijeshrakholiya17",
@@ -84,7 +84,7 @@ const allProjects = [
     fullTitle: "WanderStay — Global Home-Sharing Platform",
     subtitle: "Production-ready full-stack rental marketplace powered by Node.js and Express.js RESTful APIs.",
     quote: "A robust Airbnb clone connecting travelers with unique stays around the world, engineered with MVC architecture, AI price recommendations, and MapLibre GL geocoding.",
-    images: [wanderlust1, wanderlust2, wanderlust3, wanderlust4],
+    images: [wanderstay1, wanderstay2, wanderstay3, wanderstay4],
     tags: ["Node.js", "Express.js", "MongoDB Atlas", "Mongoose", "EJS", "Docker", "Docker Compose", "Passport.js", "Cloudinary", "Multer", "MapLibre GL"],
     liveUrl: "https://wanderstay-project-jcnv.onrender.com",
     githubUrl: "https://github.com/brijeshrakholiya17/WanderStay-project",
@@ -109,7 +109,7 @@ const allProjects = [
     fullTitle: "OmniMeet — Real-Time Video Conferencing Platform",
     subtitle: "Production-grade, full-stack video conferencing application engineered for ultra-low latency real-time communication.",
     quote: "A WebRTC peer-to-peer mesh conferencing app enabling instant HD video meetings, room code joining, real-time chat, and collaborative whiteboarding.",
-    images: [omnimeet1, omnimeet2, omnimeet3, omnimeet5],
+    images: [omnimeet1, omnimeet2, omnimeet3, omnimeet4, omnimeet5, omnimeet6, omnimeet7],
     tags: ["React.js", "Vite", "Material UI", "WebRTC", "Socket.io", "Node.js", "Express.js", "MongoDB Atlas", "JWT", "Bcrypt.js"],
     liveUrl: "https://omnimeet-app.onrender.com/",
     githubUrl: "https://github.com/brijeshrakholiya17/OmniMeet-Real-Time-Video-Conferencing",
@@ -149,48 +149,6 @@ const allProjects = [
       { icon: Zap, title: "Atomic Transfers & Rollback", description: "All fund transfers execute atomically—if the credit leg fails, the debit leg rolls back automatically." },
       { icon: Lock, title: "Salted PBKDF2 Credentials", description: "Each PIN is salted with 16 random bytes and hashed using PBKDF2-HMAC-SHA256 with constant-time verification." },
       { icon: CheckCircle2, title: "18 Passing Unit Tests", description: "Comprehensive test suite covering transactions, overdraft limits, PIN security, exceptions, and serialization." }
-    ]
-  },
-  {
-    id: "hireready",
-    title: "HireReady",
-    fullTitle: "HireReady — AI Powered Resume Builder",
-    subtitle: "AI-integrated MERN stack application utilizing Gemini API to automate resume creation and content drafting.",
-    quote: "Saves 70% manual effort by generating professional resume bullet points, executive summaries, and customized PDF downloads.",
-    images: [AiResumeBuilder1, AiResumeBuilder3],
-    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini API", "Tailwind CSS"],
-    liveUrl: "https://github.com/brijeshrakholiya17/ai-resume-builder-project",
-    githubUrl: "https://github.com/brijeshrakholiya17/ai-resume-builder-project",
-    specifications: [
-      { label: "🗂️ Stack", value: "React.js · Node.js · Express.js · MongoDB Atlas · Google Gemini API" },
-      { label: "🤖 AI Engine", value: "Custom Gemini API prompts for contextual job description matching and resume bullet optimization" },
-      { label: "📄 Export", value: "Real-time canvas rendering with client-side high-resolution PDF generation" }
-    ],
-    features: [
-      { icon: Cpu, title: "AI Resume Content Generation", description: "Generates impact-driven bullet points and executive summaries tailored to targeted job descriptions using Gemini API." },
-      { icon: Monitor, title: "Real-Time Canvas Preview", description: "Live updating visual builder that instantly re-renders typography, color themes, and spacing changes as you edit." },
-      { icon: FileCode, title: "One-Click PDF Export", description: "Export beautifully formatted ATS-friendly resume PDFs directly from the browser without formatting shifts." }
-    ]
-  },
-  {
-    id: "quizfight",
-    title: "QuizFight",
-    fullTitle: "QuizFight — Real-Time Multiplayer Quiz Platform",
-    subtitle: "Live multiplayer quiz and competition platform engineered for high-concurrency real-time gameplay.",
-    quote: "Built with Socket.IO supporting 50+ concurrent players with live score synchronization, synchronized timers, and dynamic leaderboards.",
-    images: [quiz1, quiz2],
-    tags: ["React.js", "Node.js", "Express.js", "Socket.IO", "Tailwind CSS"],
-    liveUrl: "https://github.com/brijeshrakholiya17",
-    githubUrl: "https://github.com/brijeshrakholiya17",
-    specifications: [
-      { label: "🗂️ Stack", value: "React.js · Node.js · Express.js · Socket.IO · Tailwind CSS" },
-      { label: "⚡ Networking", value: "Low-latency WebSocket room state management and event broadcasting for multi-user sync" },
-      { label: "🏆 Leaderboard", value: "Real-time accuracy & speed score calculations pushed to all participants instantaneously" }
-    ],
-    features: [
-      { icon: Zap, title: "Multi-User Room Sync", description: "Socket.IO event handlers sync player join/leave states, active question states, and answer locks seamlessly." },
-      { icon: Sparkles, title: "Dynamic Live Leaderboard", description: "Real-time score calculation engine based on speed and correctness, animating rank changes after every round." },
-      { icon: Shield, title: "Synchronized Server Timers", description: "Centralized server clock countdowns prevent client-side timer manipulation or desynchronized submissions." }
     ]
   }
 ];
@@ -583,6 +541,8 @@ export default function ProjectsPage() {
                         <img
                           src={currentImg}
                           alt={`${project.title} screenshot ${carouselState[i].index + 1}`}
+                          loading="lazy"
+                          decoding="async"
                           onLoad={(e) => handleImageLoad(project.id, carouselState[i].index, e)}
                           className="w-full h-full object-contain"
                           draggable={false}
@@ -642,7 +602,7 @@ export default function ProjectsPage() {
                             : 'border-transparent opacity-60 hover:opacity-100'
                           }`}
                       >
-                        <img src={img} alt="" className="w-full h-full object-cover" />
+                        <img src={img} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                       </button>
                     ))}
                   </div>

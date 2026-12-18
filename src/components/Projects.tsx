@@ -3,15 +3,18 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Github, Hand, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-import wanderlust1 from '../assets/wanderlust1.png';
-import wanderlust2 from '../assets/wanderlust2.png';
-import wanderlust3 from '../assets/wanderlust3.png';
-import wanderlust4 from '../assets/wanderlust4.png';
+import wanderstay1 from '../assets/wanderstay1.webp';
+import wanderstay2 from '../assets/wanderstay2.webp';
+import wanderstay3 from '../assets/wanderstay3.webp';
+import wanderstay4 from '../assets/wanderstay4.webp';
 
-import omnimeet1 from '../assets/OmniMeet1.png';
-import omnimeet2 from '../assets/OmniMeet2.png';
-import omnimeet3 from '../assets/OmniMeet3.png';
-import omnimeet5 from '../assets/omnimeet5.jpeg';
+import omnimeet1 from '../assets/omnimeet1.webp';
+import omnimeet2 from '../assets/omnimeet2.webp';
+import omnimeet3 from '../assets/omnimeet3.webp';
+import omnimeet4 from '../assets/omnimeet4.webp';
+import omnimeet5 from '../assets/omnimeet5.webp';
+import omnimeet6 from '../assets/omnimeet6.webp';
+import omnimeet7 from '../assets/omnimeet7.webp';
 
 const projects = [
   {
@@ -24,7 +27,7 @@ const projects = [
       "🗺️ Interactive Map Search",
       "🐳 Docker Containerized"
     ],
-    images: [wanderlust1, wanderlust2, wanderlust3, wanderlust4],
+    images: [wanderstay1, wanderstay2, wanderstay3, wanderstay4],
     tags: ["Node.js", "Express.js", "MongoDB Atlas", "Docker", "Gemini API"],
     liveUrl: "https://wanderstay-project-jcnv.onrender.com",
     githubUrl: "https://github.com/brijeshrakholiya17/WanderStay-project"
@@ -39,7 +42,7 @@ const projects = [
       "💬 Live Chat & Screen Share",
       "🔐 JWT Authentication"
     ],
-    images: [omnimeet1, omnimeet2, omnimeet3, omnimeet5],
+    images: [omnimeet1, omnimeet2, omnimeet3, omnimeet4, omnimeet5, omnimeet6, omnimeet7],
     tags: ["React.js", "WebRTC", "Socket.io", "Node.js", "MongoDB"],
     liveUrl: "https://omnimeet-app.onrender.com/",
     githubUrl: "https://github.com/brijeshrakholiya17/OmniMeet-Real-Time-Video-Conferencing"
@@ -191,6 +194,7 @@ export default function Projects() {
                         src={project.images[carouselState[i].index]}
                         alt={`${project.title} screenshot`}
                         loading="lazy"
+                        decoding="async"
                         onLoad={(e) => handleImageLoad(project.id, carouselState[i].index, e)}
                         className="w-full h-full object-cover transition-transform duration-700 ease-out md:hover:scale-105 pointer-events-none"
                       />
